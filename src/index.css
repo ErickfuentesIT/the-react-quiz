@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Codystar&display=swap");
 
+/* ========== Base (Mobile-first) ========== */
 :root {
   --color-darkest: #343a40;
   --color-dark: #495057;
@@ -8,6 +9,10 @@
 
   --color-theme: #1098ad;
   --color-accent: #ffa94d;
+
+  /* Contenedor ancho máx. por etapas */
+  --w-main: 66rem;
+  --w-narrow: 50rem;
 }
 
 * {
@@ -17,6 +22,7 @@
 }
 
 html {
+  /* 10px ≈ 62.5% (si el navegador usa 16px) */
   font-size: 62.5%;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
@@ -26,61 +32,74 @@ body {
   min-height: 100vh;
   color: var(--color-light);
   background-color: var(--color-darkest);
-  padding: 3.2rem;
+  padding: 2rem;
 }
 
 .app {
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 2.4rem;
 }
 
+/* Contenedores fluidos con ancho máximo */
+.app-header,
 .main {
-  width: 50rem;
+  width: 100%;
+  max-width: var(--w-main);
+  margin-inline: auto;
 }
 
+/* Header: en móvil apila */
 .app-header {
-  width: 66rem;
-  margin-bottom: 4rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 1.6rem;
 }
 
+/* Tipografía fluida */
+h1 {
+  font-family: "Codystar";
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  line-height: 1.1;
+  text-align: center;
+}
+h2 {
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  margin-bottom: 1.6rem;
+}
+h3 {
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+h4 {
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+img {
+  width: clamp(9rem, 14vw, 14rem);
+  height: auto;
+}
+
+/* Estructura principal */
+.main {
+  /* en móvil ocupa todo, en mayores tamaños controlamos con max-width */
+  padding-inline: 0.4rem;
+}
+
+/* Estados y bloques */
 .error {
   text-align: center;
   font-size: 1.6rem;
   font-weight: 500;
-  padding: 2rem;
-  background-color: #495057;
+  padding: 1.6rem;
+  background-color: var(--color-dark);
   border-radius: 100px;
-}
-
-img {
-  width: 14rem;
-}
-
-h1 {
-  font-family: "Codystar";
-  font-size: 5.6rem;
-}
-
-h2 {
-  font-size: 3.6rem;
-  margin-bottom: 2rem;
-}
-
-h3 {
-  font-size: 2.4rem;
-  font-weight: 600;
-  margin-bottom: 4rem;
-}
-
-h4 {
-  font-size: 2.2rem;
-  font-weight: 600;
-  margin-bottom: 2.4rem;
 }
 
 .start {
@@ -90,22 +109,19 @@ h4 {
 }
 
 .progress {
-  margin-bottom: 4rem;
+  margin-bottom: 3rem;
   display: grid;
-  justify-content: space-between;
   gap: 1.2rem;
-  grid-template-columns: auto auto;
-  font-size: 1.8rem;
+  grid-template-columns: 1fr 1fr;
+  font-size: 1.6rem;
   color: var(--color-medium);
 }
-
 progress {
   -webkit-appearance: none;
   width: 100%;
   height: 12px;
   grid-column: 1 / -1;
 }
-
 ::-webkit-progress-bar {
   background-color: var(--color-medium);
   border-radius: 100px;
@@ -115,47 +131,41 @@ progress {
   border-radius: 100px;
 }
 
-.btn {
-  display: block;
-  font-family: inherit;
-  color: inherit;
-  font-size: 2rem;
-  border: 2px solid var(--color-dark);
-  background-color: var(--color-dark);
-  padding: 1.2rem 2.4rem;
-  cursor: pointer;
-  border-radius: 100px;
-  transition: 0.3s;
-}
-
-.btn:not([disabled]):hover {
-  background-color: var(--color-darkest);
-}
-
-.btn-option:not([disabled]):hover {
-  transform: translateX(1.2rem);
-}
-
-.btn[disabled]:hover {
-  cursor: not-allowed;
-}
-
-.btn-ui {
-  float: right;
-}
-
 .options {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  margin-bottom: 3.2rem;
+  margin-bottom: 2.4rem;
+}
+
+.btn {
+  display: block;
+  width: max-content;
+  font-family: inherit;
+  color: inherit;
+  font-size: 1.8rem;
+  border: 2px solid var(--color-dark);
+  background-color: var(--color-dark);
+  padding: 1.1rem 2.2rem;
+  cursor: pointer;
+  border-radius: 100px;
+  transition: transform 0.2s ease, background-color 0.3s ease, opacity 0.2s ease;
+}
+.btn:not([disabled]):hover {
+  background-color: var(--color-darkest);
+}
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-option {
   width: 100%;
   text-align: left;
 }
-
+.btn-option:not([disabled]):hover {
+  transform: translateX(0.6rem);
+}
 .btn-option.correct {
   background-color: var(--color-theme);
   border: 2px solid var(--color-theme);
@@ -168,7 +178,7 @@ progress {
 }
 
 .answer {
-  transform: translateX(2rem);
+  transform: translateX(1rem);
 }
 
 .result {
@@ -176,44 +186,48 @@ progress {
   color: var(--color-light);
   border-radius: 100px;
   text-align: center;
-  padding: 2rem 0;
-  font-size: 2rem;
+  padding: 1.6rem 1rem;
+  font-size: 1.8rem;
   font-weight: 500;
   margin-bottom: 1.6rem;
 }
-
 .result span {
-  font-size: 2.2rem;
+  font-size: 2rem;
   margin-right: 4px;
 }
 
 .highscore {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   text-align: center;
-  margin-bottom: 4.8rem;
+  margin-bottom: 3.2rem;
 }
 
+/* UI */
+.btn-ui,
+.timer {
+  font-size: 1.6rem;
+  color: var(--color-medium);
+  border: 2px solid var(--color-dark);
+  padding: 1.1rem 2.2rem;
+  border-radius: 100px;
+}
+.btn-ui {
+  align-self: flex-end;
+}
+.timer {
+  align-self: flex-start;
+}
+
+/* Loader */
 .loader-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 4rem;
+  margin-top: 3rem;
   gap: 1.6rem;
-
   color: var(--color-medium);
   font-size: 1.4rem;
 }
-
-.timer {
-  float: left;
-  font-size: 1.8rem;
-  color: var(--color-medium);
-  border: 2px solid var(--color-dark);
-  padding: 1.35rem 2.8rem;
-  border-radius: 100px;
-}
-
-/* CREDIT: https://dev.to/afif/i-made-100-css-loaders-for-your-next-project-4eje */
 .loader {
   width: 50px;
   height: 24px;
@@ -225,7 +239,6 @@ progress {
   background-repeat: no-repeat;
   animation: loader 1s infinite linear;
 }
-
 @keyframes loader {
   20% {
     background-position: 0% 0%, 50% 50%, 100% 50%;
@@ -241,19 +254,108 @@ progress {
   }
 }
 
-/* ********** */
-/* First counter example */
+/* Counter */
 .counter {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  font-size: 2rem;
+  font-size: clamp(1.8rem, 3.5vw, 2rem);
   font-weight: bold;
-  margin: 6rem;
+  margin: 4rem 0;
 }
-
 .counter * {
   font-size: inherit;
   padding: 0.8rem;
+}
+
+/* ========== Breakpoints ========== */
+/* sm: ≥ 640px (Teléfonos grandes / Tablets) */
+@media (min-width: 640px) {
+  body {
+    padding: 3rem;
+  }
+  .app-header {
+    gap: 2rem;
+  }
+  .btn {
+    font-size: 1.9rem;
+  }
+  .progress {
+    font-size: 1.7rem;
+  }
+}
+
+/* md: ≥ 768px (tablets) */
+@media (min-width: 768px) {
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .main {
+    max-width: var(--w-narrow);
+  }
+  .btn-option:not([disabled]):hover {
+    transform: translateX(0.8rem);
+  }
+  .answer {
+    transform: translateX(1.2rem);
+  }
+  .result {
+    font-size: 1.9rem;
+  }
+  .btn-ui {
+    float: right;
+  }
+  .timer {
+    float: left;
+  }
+}
+
+/* lg: ≥ 1024px (laptops) */
+@media (min-width: 1024px) {
+  body {
+    padding: 3.2rem;
+  }
+  .main {
+    max-width: var(--w-main);
+  }
+  .app {
+    gap: 3rem;
+  }
+  .options {
+    gap: 1.4rem;
+  }
+  .progress {
+    margin-bottom: 3.6rem;
+  }
+  .btn-option:not([disabled]):hover {
+    transform: translateX(1rem);
+  }
+}
+
+/* xl: ≥ 1280px (desktop) */
+@media (min-width: 1280px) {
+  .app-header {
+    margin-bottom: 4rem;
+  }
+  .progress {
+    font-size: 1.8rem;
+  }
+  .btn {
+    font-size: 2rem;
+  }
+}
+
+/* 2xl: ≥ 1536px (monitores grandes) */
+@media (min-width: 1536px) {
+  html {
+    font-size: 68.75%;
+  }
+  .app {
+    gap: 3.6rem;
+  }
+  .main {
+    max-width: 72rem;
+  }
 }
