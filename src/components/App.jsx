@@ -13,6 +13,9 @@ import { useQuiz } from "../context/QuizContext";
 
 export default function App() {
   const { status } = useQuiz();
+
+  const currentYear = new Date().getFullYear();
+
   return (
     <div className="app">
       <Header />
@@ -32,6 +35,9 @@ export default function App() {
         )}
         {status === "finished" && <FinishedScreen />}
       </NewMain>
+      <footer className="ownFooter">
+        ®️ {currentYear} by erickfuentes v1.0.0
+      </footer>
     </div>
   );
 }
