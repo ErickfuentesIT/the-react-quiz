@@ -1,5 +1,7 @@
 import { useReducer, createContext, useContext, useEffect } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 const QuizContext = createContext();
 
 const initialState = {
@@ -77,11 +79,24 @@ function QuizProvider({ children }) {
     0
   );
 
-  useEffect(function () {
-    fetch("http://localhost:8000/questions")
-      .then((res) => res.json())
-      .then((data) => dispatch({ type: "dataReceived", payload: data }))
-      .catch(dispatch({ type: "dataFailed" }));
+  // useEffect(function () {
+  // fetch(${API_URL}/questions) .then((res) => res.json())
+  // .then((data) => dispatch({ type: "dataReceived", payload: data }))
+  // .catch(dispatch({ type: "dataFailed" })); }, []);
+
+  useEffect(() => {
+    fetch(`${API_URL}/questions`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Network error");
+        return res.json();
+      })
+      .then((data) => {
+        const arr = Array.isArray(data) ? data : data?.questions || [];
+        dispatch({ type: "dataReceived", payload: arr });
+      })
+      .catch(() => {
+        dispatch({ type: "dataFailed" });
+      });
   }, []);
   return (
     <QuizContext.Provider

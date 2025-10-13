@@ -271,7 +271,7 @@ progress {
 
 /* ========== Breakpoints ========== */
 /* sm: ≥ 640px (Teléfonos grandes / Tablets) */
-@media (min-width: 640px) {
+@media (max-width: 640px) {
   body {
     padding: 3rem;
   }
@@ -281,6 +281,10 @@ progress {
   .btn {
     font-size: 1.9rem;
   }
+  .btn-ui {
+    margin-top: 1.5rem;
+  }
+
   .progress {
     font-size: 1.7rem;
   }
@@ -323,6 +327,7 @@ progress {
   .app {
     gap: 3rem;
   }
+
   .options {
     gap: 1.4rem;
   }
@@ -358,4 +363,8 @@ progress {
   .main {
     max-width: 72rem;
   }
+}
+
+.ownFooter {
+  margin-top: auto;
 }
